@@ -2,7 +2,8 @@
 
 [![License: MIT](https://shields.io)](LICENSE)
 [![Python 3.10+](https://shields.io)](https://python.org)
-[![ORCID](https://shields.io)](https://orcid.org)
+[![ORCID](https://shields.io)](https://orcid.org/0009-0002-4093-5399)
+
 
 Supplementary code and numerical verification for the manuscript:
 > **N. V. Proshin**, *"Geometric Stability Criterion for Multi-Component Reaction-Diffusion Systems in Extended Entropy-Phase Space"*, submitted to *Journal of Non-Equilibrium Thermodynamics* (De Gruyter).
