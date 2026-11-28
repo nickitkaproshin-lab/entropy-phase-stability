@@ -30,7 +30,7 @@ Running `verify_stability.py` evaluates the criterion on the open two-component 
 ## Quick Start
 
 ```bash
-git clone https://github.com<your-username>/entropy-phase-stability.git
+git clone https://github.com/nickitkaproshin-lab/entropy-phase-stability.git
 cd entropy-phase-stability
 pip install -r requirements.txt
 python verify_stability.py
