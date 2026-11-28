@@ -24,7 +24,8 @@ Running `verify_stability.py` evaluates the criterion on the open two-component 
 
 ![Numerical Verification](jnet_stability_verification.png)
 
-- **Panel (a):** Dispersion curves confirming $\max\,\mathrm{Re}(\lambda(\hat{\mathbf{L}})) \le -\mu_{\min}(\hat{\mathbf{H}}) / \max G_{ii}$ across all spatial wavenumbers $k$, explicitly isolating the skew-symmetric gap ($\mathbf{\Omega}(S) \neq 0$).
+- **Panel (a):** Dispersion curves confirming the Bromwich--Bendixson spectral bound $\max\,\mathrm{Re}(\lambda(\hat{\mathbf{L}})) \le -\mu_{\min}(\hat{\mathbf{H}}) / \max G_{ii}$ (for $\mu_{\min} > 0$) and $-\mu_{\min}(\hat{\mathbf{H}}) / \min G_{ii}$ (for $\mu_{\min} \le 0$) across all spatial wavenumbers $k$, explicitly isolating the skew-symmetric gap ($\mathbf{\Omega}(S) \neq 0$).
+
 - **Panel (b):** Stability phase diagram in the $(D_v / D_u, S)$ plane showing the thermodynamic envelope $\det \hat{\mathbf{H}} = 0$ alongside the exact linear instability boundary $\mathrm{Re}(\lambda) = 0$.
 
 ## Quick Start
