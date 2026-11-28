@@ -27,9 +27,7 @@ class SchnakenbergParameters:
 
 
 class EntropyPhaseStabilityAnalyzer:
-    """Computes exact linear stability vs.
-
-    symmetrized thermodynamic stability
+    """Computes exact linear stability vs. symmetrized thermodynamic stability
     in the extended 5D entropy-phase space (x, y, z, t, S).
     """
 
@@ -62,7 +60,6 @@ class EntropyPhaseStabilityAnalyzer:
         return np.diag(
             [self.p.R_gas / (2.0 * u), self.p.R_gas / (2.0 * v)]
         )
-
     def build_operators(
         self, b_val: float, k_sq: float, d_ratio: float
     ) -> Tuple[np.ndarray, np.ndarray, np.ndarray]:
@@ -93,6 +90,7 @@ class EntropyPhaseStabilityAnalyzer:
         u, v = self.steady_state(b_val)
         G = self.metric_tensor(u, v)
         g_max = np.max(np.diag(G))
+        g_min = np.min(np.diag(G))
 
         for idx, k_sq in enumerate(k_sq_vals):
             L_full, H_sym, _ = self.build_operators(b_val, k_sq, d_ratio)
@@ -101,7 +99,8 @@ class EntropyPhaseStabilityAnalyzer:
 
             max_real_L[idx] = np.max(np.real(eig_L))
             min_eig_H[idx] = np.min(eig_H)
-            bromwich_upper_bound[idx] = -min_eig_H[idx] / g_max
+            denom = g_max if min_eig_H[idx] > 0 else g_min
+            bromwich_upper_bound[idx] = -min_eig_H[idx] / denom
 
         return {
             "k": k_vals,
@@ -145,7 +144,6 @@ class EntropyPhaseStabilityAnalyzer:
         return S_axis, exact_growth, thermo_instability
 def generate_publication_figure(analyzer: EntropyPhaseStabilityAnalyzer) -> None:
     """Produces a two-panel publication-ready figure comparing:
-
     (a) Dispersion curves & Bromwich-Bendixson bound
     (b) Stability phase diagram in the (D_v / D_u, Entropy S) plane.
     """
@@ -184,7 +182,7 @@ def generate_publication_figure(analyzer: EntropyPhaseStabilityAnalyzer) -> None
         color="#d62728",
         lw=2.2,
         ls="--",
-        label=r"Thermodynamic bound $-\mu_{\min}(\hat{\mathbf{H}}) / \max G_{ii}$",
+        label=r"Thermodynamic bound (Eq. 10)",
     )
     ax1.fill_between(
         disp["k"],
@@ -203,6 +201,7 @@ def generate_publication_figure(analyzer: EntropyPhaseStabilityAnalyzer) -> None
     ax1.set_ylim(-1.2, 1.5)
     ax1.grid(True, linestyle=":", alpha=0.45)
     ax1.legend(loc="upper right", frameon=True)
+
     # --- Panel (b): Strictly monotonic entropy branch (b in [0.05, 0.42]) ---
     b_grid = np.linspace(0.05, 0.42, 100)
     d_grid = np.linspace(1.0, 35.0, 100)
@@ -279,8 +278,9 @@ if __name__ == "__main__":
     )
     max_re_L = float(np.max(np.real(np.linalg.eigvals(L_op))))
     min_mu_H = float(np.min(np.linalg.eigvalsh(H_op)))
-    g_max = float(np.max(np.diag(analyzer.metric_tensor(u_0, v_0))))
-    bound = -min_mu_H / g_max
+    g_diag = np.diag(analyzer.metric_tensor(u_0, v_0))
+    denom = float(np.max(g_diag)) if min_mu_H > 0 else float(np.min(g_diag))
+    bound = -min_mu_H / denom
 
     print("=== Numerical Verification Summary (Schnakenberg Model) ===")
     print(f"Steady state (u*, v*)         : ({u_0:.4f}, {v_0:.4f})")
